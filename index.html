@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThanhHà's Hub 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFF5F8;
+    --primary: #FFB6D9;
+    --primary-deep: #FF8FC7;
+    --ink: #4A2E3D;
+    --ink-soft: #8A6B7A;
+    --lavender: #E8D5F2;
+    --mint: #D5F2E8;
+    --white: #FFFFFF;
+    --shadow: rgba(255, 143, 199, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(255,182,217,0.25) 0%, transparent 30%),
+      radial-gradient(circle at 90% 80%, rgba(232,213,242,0.3) 0%, transparent 35%);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .mono { font-family: 'Space Mono', monospace; }
+
+  /* ---------- LOGIN SCREEN ---------- */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .login-card {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 40px 28px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+
+  .login-card::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: -30px;
+    width: 140px;
+    height: 140px;
+    background: var(--lavender);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  .login-emoji {
+    font-size: 44px;
+    margin-bottom: 8px;
+  }
+
+  .login-card h1 {
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    position: relative;
+  }
+
+  .login-card p.sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .login-card input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid var(--primary);
+    background: #FFFBFD;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 14px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus { border-color: var(--primary-deep); }
+
+  .login-card button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    border: none;
+    background: var(--primary-deep);
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .login-card button:hover { background: #FF7AB8; transform: translateY(-1px); }
+  .login-card button:active { transform: translateY(0px); }
+
+  .login-note {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  /* ---------- APP SHELL ---------- */
+  #app { display: none; }
+
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,245,248,0.9);
+    backdrop-filter: blur(8px);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px dashed var(--primary);
+  }
+
+  .greeting { font-size: 15px; }
+  .greeting b { color: var(--primary-deep); }
+
+  .logout-btn {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 14px 16px 4px;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    flex: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--ink);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary-deep);
+    border-color: var(--primary-deep);
+    color: white;
+  }
+
+  main {
+    padding: 20px 16px 60px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+
+  /* ---------- STICKER CARD (signature element) ---------- */
+  .sticker-card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(255,143,199,0.15);
+    transform: rotate(var(--tilt, -0.6deg));
+  }
+  .sticker-card:nth-child(even) { --tilt: 0.7deg; }
+
+  .washi {
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    width: 60px;
+    height: 20px;
+    background: var(--lavender);
+    opacity: 0.85;
+    transform: rotate(-4deg);
+    border-radius: 3px;
+  }
+  .sticker-card:nth-child(even) .washi {
+    background: var(--mint);
+    left: auto;
+    right: 24px;
+    transform: rotate(4deg);
+  }
+
+  .card-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-emoji {
+    font-size: 26px;
+    flex: none;
+  }
+  .card-title { font-size: 15.5px; font-weight: 600; }
+  .card-desc { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .card-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--primary-deep);
+    word-break: break-all;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--primary-deep);
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--mint);
+    color: #2E7A63;
+    margin-top: 8px;
+  }
+  .tag.json { background: var(--lavender); color: #6B3F8E; }
+  .tag.png { background: #FFE3EF; color: #C93E7B; }
+
+  .by-line {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  /* ---------- FORM ---------- */
+  .form-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px dashed var(--primary);
+  }
+  .form-card label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+    margin-top: 12px;
+  }
+  .form-card label:first-child { margin-top: 0; }
+  .form-card input, .form-card select, .form-card textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #F3D5E4;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: #FFFBFD;
+  }
+  .form-card input:focus, .form-card select:focus { border-color: var(--primary-deep); }
+
+  .submit-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background: var(--primary-deep);
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+  }
+  .empty-state .big { font-size: 32px; margin-bottom: 8px; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .connect-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .connect-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 16px rgba(255,143,199,0.12);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .connect-icon {
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .connect-label { font-size: 14.5px; font-weight: 600; }
+  .connect-handle { font-size: 12px; color: var(--ink-soft); }
+
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-emoji">🎀</div>
+    <h1>ThanhHà's Hub</h1>
+    <p class="sub">Nhập biệt danh để vào chơi nè~</p>
+    <input type="text" id="nicknameInput" placeholder="Biệt danh của cậu..." maxlength="24">
+    <button onclick="handleLogin()">Vào hub ✨</button>
+    <p class="login-note">Đây chỉ là "đăng nhập" nhẹ để lưu biệt danh, không phải mật khẩu bảo mật nha — mọi người dùng chung một kho lưu trữ bot.</p>
+  </div>
+</div>
+
+<div id="app">
+  <header class="topbar">
+    <div class="greeting">Chào, <b id="userNameDisplay"></b> 👋</div>
+    <button class="logout-btn" onclick="handleLogout()">Đăng xuất</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">🏠 Trang chủ</button>
+    <button class="tab-btn" data-tab="connect" onclick="switchTab('connect')">💌 Kết nối với tớ</button>
+    <button class="tab-btn" data-tab="bots" onclick="switchTab('bots')">🗂️ Kho bot</button>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section class="panel active" id="panel-home">
+      <h2 class="section-title">Xin chào~ 🎀</h2>
+      <p class="section-sub">Đây là góc nhỏ lưu link kết nối và các bot Discord tớ hay dùng. Chọn mục ở trên để khám phá nha!</p>
+      <div class="sticker-card">
+        <div class="washi"></div>
+        <div class="card-row">
+          <div class="card-emoji">💗</div>
+          <div>
+            <div class="card-title">Về hub này</div>
+            <div class="card-desc">Nơi lưu file JSON/PNG cho bot, và các link để mọi người kết nối với tớ dễ hơn.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sticker-card">
+        <div class="washi"></div>
+        <div class="card-row">
+          <div class="card-emoji">📌</div>
+          <div>
+            <div class="card-title">Lưu ý nhỏ</div>
+            <div class="card-desc">Kho bot dùng chung cho mọi người đăng nhập, nên hãy đăng link đàng hoàng nha!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section class="panel" id="panel-connect">
+      <h2 class="section-title">Kết nối với tớ 💌</h2>
+      <p class="section-sub">Các kênh liên lạc chính của tớ.</p>
+      <div class="connect-links" id="connectList"></div>
+    </section>
+
+    <!-- BOTS -->
+    <section class="panel" id="panel-bots">
+      <h2 class="section-title">Kho lưu trữ bot 🗂️</h2>
+      <p class="section-sub">Đăng link file JSON hoặc PNG cho bot ở đây, mọi người đăng nhập đều xem được.</p>
+
+      <div class="form-card">
+        <label>Tên bot / file</label>
+        <input type="text" id="botName" placeholder="VD: Config bot chào mừng">
+        <label>Loại file</label>
+        <select id="botType">
+          <option value="json">JSON</option>
+          <option value="png">PNG</option>
+        </select>
+        <label>Link file</label>
+        <input type="text" id="botLink" placeholder="https://...">
+        <label>Mô tả ngắn (không bắt buộc)</label>
+        <input type="text" id="botDesc" placeholder="Ghi chú nhỏ về file này...">
+        <button class="submit-btn" onclick="addBotFile()">Thêm vào kho ✨</button>
+      </div>
+
+      <div id="botList"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let currentUser = null;
+
+  const connectData = [
+    { icon: "🎮", label: "Discord", handle: "Nhắn tớ trên Discord nhé" },
+    { icon: "📸", label: "Instagram", handle: "Ảnh linh tinh đời thường" },
+    { icon: "✉️", label: "Email", handle: "Cho việc trang trọng hơn" },
+  ];
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  async function handleLogin() {
+    const input = document.getElementById('nicknameInput');
+    const name = input.value.trim();
+    if (!name) {
+      input.focus();
+      return;
+    }
+    currentUser = name;
+    try {
+      await window.storage.set('session:nickname', name, false);
+    } catch (e) { console.error(e); }
+    enterApp();
+  }
+
+  async function handleLogout() {
+    currentUser = null;
+    try {
+      await window.storage.delete('session:nickname', false);
+    } catch (e) {}
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('nicknameInput').value = '';
+  }
+
+  function enterApp() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('userNameDisplay').textContent = currentUser;
+    renderConnect();
+    loadBotFiles();
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + tab).classList.add('active');
+  }
+
+  function renderConnect() {
+    const list = document.getElementById('connectList');
+    list.innerHTML = connectData.map(c => `
+      <div class="connect-item">
+        <div class="connect-icon">${c.icon}</div>
+        <div>
+          <div class="connect-label">${c.label}</div>
+          <div class="connect-handle">${c.handle}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function loadBotFiles() {
+    const listEl = document.getElementById('botList');
+    listEl.innerHTML = `<div class="empty-state">Đang tải kho bot...</div>`;
+    try {
+      const idxResult = await window.storage.get('bot-files-index', true);
+      const ids = idxResult ? JSON.parse(idxResult.value) : [];
+      if (!ids.length) {
+        listEl.innerHTML = `<div class="empty-state"><div class="big">🗃️</div>Kho bot đang trống. Thêm file đầu tiên nào!</div>`;
+        return;
+      }
+      const items = [];
+      for (const id of ids.slice().reverse()) {
+        try {
+          const r = await window.storage.get('bot-file:' + id, true);
+          if (r) items.push(JSON.parse(r.value));
+        } catch (e) {}
+      }
+      renderBotList(items);
+    } catch (e) {
+      listEl.innerHTML = `<div class="empty-state">Không tải được kho bot. Thử lại sau nhé.</div>`;
+    }
+  }
+
+  function renderBotList(items) {
+    const listEl = document.getElementById('botList');
+    if (!items.length) {
+      listEl.innerHTML = `<div class="empty-state"><div class="big">🗃️</div>Kho bot đang trống. Thêm file đầu tiên nào!</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(it => `
+      <div class="sticker-card">
+        <div class="washi"></div>
+        <div class="card-row">
+          <div class="card-emoji">${it.type === 'json' ? '🧩' : '🖼️'}</div>
+          <div style="flex:1">
+            <div class="card-title">${escapeHtml(it.name)}</div>
+            ${it.desc ? `<div class="card-desc">${escapeHtml(it.desc)}</div>` : ''}
+            <a class="card-link" href="${escapeAttr(it.link)}" target="_blank" rel="noopener">${escapeHtml(it.link)}</a>
+            <div><span class="tag ${it.type}">${it.type.toUpperCase()}</span></div>
+            <div class="by-line">Đăng bởi ${escapeHtml(it.by)}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function addBotFile() {
+    const name = document.getElementById('botName').value.trim();
+    const type = document.getElementById('botType').value;
+    const link = document.getElementById('botLink').value.trim();
+    const desc = document.getElementById('botDesc').value.trim();
+
+    if (!name || !link) {
+      showToast('Cần điền tên và link nha!');
+      return;
+    }
+
+    const id = 'b' + Date.now();
+    const entry = { id, name, type, link, desc, by: currentUser, ts: Date.now() };
+
+    try {
+      await window.storage.set('bot-file:' + id, JSON.stringify(entry), true);
+      const idxResult = await window.storage.get('bot-files-index', true).catch(() => null);
+      const ids = idxResult ? JSON.parse(idxResult.value) : [];
+      ids.push(id);
+      await window.storage.set('bot-files-index', JSON.stringify(ids), true);
+
+      document.getElementById('botName').value = '';
+      document.getElementById('botLink').value = '';
+      document.getElementById('botDesc').value = '';
+      showToast('Đã thêm vào kho ✨');
+      loadBotFiles();
+    } catch (e) {
+      showToast('Có lỗi khi lưu, thử lại nhé!');
+    }
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+  function escapeAttr(str) {
+    return String(str).replace(/"/g, '&quot;');
+  }
+
+  // Try restoring session
+  (async function init() {
+    try {
+      const r = await window.storage.get('session:nickname', false);
+      if (r && r.value) {
+        currentUser = r.value;
+        enterApp();
+      }
+    } catch (e) {
+      // no session
+    }
+  })();
+
+  document.getElementById('nicknameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleLogin();
+  });
+</script>
+
+</body>
+</html>
