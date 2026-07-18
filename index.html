@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ThanhHà's Hub 🎀</title>
+<title>Adrian Vane's Hub 🎀</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -406,6 +406,209 @@
     border-radius: 12px;
   }
 
+  .drive-mini-link {
+    display: inline-block;
+    font-size: 12.5px;
+    color: var(--primary-deep);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--primary-deep);
+    margin-bottom: 18px;
+  }
+
+  /* ---------- BOT GALLERY ---------- */
+  .bot-card {
+    background: white;
+    border-radius: 24px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(255,143,199,0.22);
+    border: 2px solid #FFE3EF;
+    transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .bot-card.open {
+    border-color: var(--primary);
+    box-shadow: 0 16px 34px rgba(255,143,199,0.3);
+  }
+
+  .bot-front { cursor: pointer; }
+
+  .bot-cover {
+    position: relative;
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bot-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(74,46,61,0.65) 0%, rgba(74,46,61,0.05) 55%, transparent 100%);
+  }
+  .bot-cover-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--ink-soft);
+  }
+  .bot-cover-placeholder .icon { font-size: 34px; }
+  .bot-cover-placeholder .hint {
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px;
+    background: rgba(255,255,255,0.7);
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+
+  .bot-tags {
+    position: relative;
+    z-index: 1;
+    padding: 12px 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bot-tag {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.9);
+    color: var(--ink);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .bot-name-block {
+    position: relative;
+    z-index: 1;
+    padding: 0 14px 14px;
+  }
+  .bot-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+
+  .bot-overview-block {
+    padding: 14px 16px 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .bot-overview {
+    flex: 1;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .bot-chevron {
+    flex: none;
+    color: var(--primary-deep);
+    font-size: 20px;
+    transition: transform 0.25s;
+    margin-top: 2px;
+  }
+  .bot-card.open .bot-chevron { transform: rotate(180deg); }
+
+  .bot-expand-hint {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--primary-deep);
+    padding: 0 16px 14px;
+  }
+
+  .bot-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .bot-card.open .bot-body { max-height: 2600px; }
+
+  .bot-body-inner {
+    padding: 4px 16px 18px;
+    border-top: 1px dashed #FFE3EF;
+    margin: 0 16px;
+  }
+
+  .accordion-item {
+    border-bottom: 1px solid #F9E4EE;
+  }
+  .accordion-item:last-child { border-bottom: none; }
+
+  .accordion-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 2px;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .accordion-head .chev {
+    color: var(--primary-deep);
+    transition: transform 0.25s;
+    font-size: 13px;
+  }
+  .accordion-item.open .accordion-head .chev { transform: rotate(180deg); }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .accordion-item.open .accordion-content { max-height: 800px; }
+
+  .accordion-content-inner {
+    padding: 0 2px 14px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .bot-link-box {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #FFF5F8, #FCEBF3);
+    border: 1.5px dashed var(--primary);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .bot-link-box-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .bot-link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    text-decoration: none;
+  }
+  .bot-link-row .ico {
+    font-size: 15px;
+    flex: none;
+  }
+  .bot-link-row .lbl {
+    font-size: 13px;
+    color: var(--primary-deep);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--primary-deep);
+  }
+
   ::-webkit-scrollbar { height: 6px; width: 6px; }
   ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 </style>
@@ -415,7 +618,7 @@
 <div id="loginScreen">
   <div class="login-card">
     <div class="login-emoji">🎀</div>
-    <h1>ThanhHà's Hub</h1>
+    <h1>Adrian Vane's Hub</h1>
     <p class="sub">Nhập biệt danh để vào chơi nè~</p>
     <input type="text" id="nicknameInput" placeholder="Biệt danh của cậu..." maxlength="24">
     <button onclick="handleLogin()">Vào hub ✨</button>
@@ -472,23 +675,10 @@
     <!-- BOTS -->
     <section class="panel" id="panel-bots">
       <h2 class="section-title">Kho lưu trữ bot 🗂️</h2>
-      <p class="section-sub">Toàn bộ file JSON/PNG cho bot được lưu trong folder Google Drive của tớ.</p>
+      <p class="section-sub">Bấm vào từng bot để xem giới thiệu, first message, profile và world setting.</p>
+      <a class="drive-mini-link" href="https://drive.google.com/drive/folders/1yrYioUK1B6zGjHN9xyMJ9J54fh3q-MHy" target="_blank" rel="noopener">📁 Xem folder file gốc trên Drive ↗</a>
 
-      <div class="sticker-card">
-        <div class="washi"></div>
-        <div class="card-row">
-          <div class="card-emoji">📁</div>
-          <div style="flex:1">
-            <div class="card-title">Kho bot trên Google Drive</div>
-            <div class="card-desc">Bấm để mở folder trong tab mới — xem, tải file JSON/PNG trực tiếp.</div>
-            <a class="card-link" href="https://drive.google.com/drive/folders/1yrYioUK1B6zGjHN9xyMJ9J54fh3q-MHy" target="_blank" rel="noopener">Mở folder Drive ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="drive-embed-wrap">
-        <iframe class="drive-embed" src="https://drive.google.com/embeddedfolderview?id=1yrYioUK1B6zGjHN9xyMJ9J54fh3q-MHy#list" allow="autoplay"></iframe>
-      </div>
+      <div id="botGallery"></div>
     </section>
   </main>
 </div>
@@ -503,6 +693,102 @@
     { icon: "📸", label: "Instagram", handle: "Ảnh linh tinh đời thường" },
     { icon: "✉️", label: "Email", handle: "Cho việc trang trọng hơn" },
   ];
+
+  // ---- BOT DATA ----
+  // Thêm bot mới: copy 1 khối {...} bên dưới, đổi nội dung, thêm dấu phẩy ngăn cách.
+  // cover: dán link ảnh vào đây (đang để "LINK ẢNH" làm chỗ trống tạm thời).
+  // tags: mảng các tag hiển thị trên đầu ảnh.
+  // overview: giới thiệu tổng quan ngắn, hiện luôn ở ngoài card (không cần bấm vào).
+  // intro: nội dung đầy đủ hơn, chỉ hiện khi bấm mở mục "Giới Thiệu".
+  // cardLink / jsonLink: để trống "" nếu chưa có link.
+  const bots = [
+    {
+      name: "Trì Dục ★ Sơ Dã",
+      cover: "LINK ẢNH",
+      tags: ["Đã Kết Hôn", "Hiện Đại", "MQH Cấm Kỵ"],
+      overview: "Chồng của nữ chính sau tai nạn xe liền trở nên ngốc nghếch như một đứa trẻ 6 tuổi. Anh rể trước mặt thì chăm sóc em trai, sau lưng \"chăm sóc\" luôn em dâu.",
+      intro: "Chưa có nội dung.",
+      firstMessage: "Chưa có nội dung.",
+      profile: "Chưa có nội dung.",
+      worldSetting: "Chưa có nội dung.",
+      cardLink: "",
+      jsonLink: ""
+    },
+  ];
+
+  function isRealImage(url) {
+    return url && url.trim() !== "" && url.trim() !== "LINK ẢNH";
+  }
+
+  function renderBotGallery() {
+    const gallery = document.getElementById('botGallery');
+    if (!bots.length) {
+      gallery.innerHTML = `<div class="empty-state"><div class="big">🗃️</div>Chưa có bot nào được thêm.</div>`;
+      return;
+    }
+    gallery.innerHTML = bots.map((bot, i) => `
+      <div class="bot-card" id="bot-card-${i}">
+        <div class="bot-front" onclick="toggleBot(${i})">
+          <div class="bot-cover" ${isRealImage(bot.cover) ? `style="background-image:url('${escapeAttr(bot.cover)}')"` : ''}>
+            ${!isRealImage(bot.cover) ? `
+              <div class="bot-cover-placeholder">
+                <div class="icon">🖼️</div>
+                <div class="hint">LINK ẢNH</div>
+              </div>
+            ` : ''}
+            <div class="bot-tags">
+              ${bot.tags.map(t => `<span class="bot-tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <div class="bot-name-block">
+              <div class="bot-name">${escapeHtml(bot.name)}</div>
+            </div>
+          </div>
+          <div class="bot-overview-block">
+            <div class="bot-overview">${escapeHtml(bot.overview)}</div>
+            <div class="bot-chevron">⌄</div>
+          </div>
+          <div class="bot-expand-hint">Bấm để xem thêm chi tiết ✦</div>
+        </div>
+        <div class="bot-body">
+          <div class="bot-body-inner">
+            ${accordionItem(i, 0, 'Giới Thiệu', bot.intro)}
+            ${accordionItem(i, 1, 'First Message', bot.firstMessage)}
+            ${accordionItem(i, 2, 'Profile', bot.profile)}
+            ${accordionItem(i, 3, 'World Setting', bot.worldSetting)}
+            ${(bot.cardLink || bot.jsonLink) ? `
+              <div class="bot-link-box">
+                <div class="bot-link-box-title">📎 Link file bot</div>
+                ${bot.cardLink ? `<a class="bot-link-row" href="${escapeAttr(bot.cardLink)}" target="_blank" rel="noopener"><span class="ico">🖼️</span><span class="lbl">Card (ảnh)</span></a>` : ''}
+                ${bot.jsonLink ? `<a class="bot-link-row" href="${escapeAttr(bot.jsonLink)}" target="_blank" rel="noopener"><span class="ico">🧩</span><span class="lbl">JSON</span></a>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function accordionItem(botIdx, secIdx, label, content) {
+    return `
+      <div class="accordion-item" id="acc-${botIdx}-${secIdx}">
+        <div class="accordion-head" onclick="event.stopPropagation(); toggleAccordion(${botIdx}, ${secIdx})">
+          <span>${label}</span>
+          <span class="chev">⌄</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">${escapeHtml(content)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function toggleBot(i) {
+    document.getElementById('bot-card-' + i).classList.toggle('open');
+  }
+
+  function toggleAccordion(botIdx, secIdx) {
+    document.getElementById('acc-' + botIdx + '-' + secIdx).classList.toggle('open');
+  }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -540,6 +826,7 @@
     document.getElementById('app').style.display = 'block';
     document.getElementById('userNameDisplay').textContent = currentUser;
     renderConnect();
+    renderBotGallery();
   }
 
   function switchTab(tab) {
