@@ -392,6 +392,20 @@
   .connect-label { font-size: 14.5px; font-weight: 600; }
   .connect-handle { font-size: 12px; color: var(--ink-soft); }
 
+  .drive-embed-wrap {
+    background: white;
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow: 0 8px 20px rgba(255,143,199,0.15);
+    overflow: hidden;
+  }
+  .drive-embed {
+    width: 100%;
+    height: 420px;
+    border: none;
+    border-radius: 12px;
+  }
+
   ::-webkit-scrollbar { height: 6px; width: 6px; }
   ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 </style>
@@ -405,7 +419,7 @@
     <p class="sub">Nhập biệt danh để vào chơi nè~</p>
     <input type="text" id="nicknameInput" placeholder="Biệt danh của cậu..." maxlength="24">
     <button onclick="handleLogin()">Vào hub ✨</button>
-    <p class="login-note">Đây chỉ là "đăng nhập" nhẹ để lưu biệt danh, không phải mật khẩu bảo mật nha — mọi người dùng chung một kho lưu trữ bot.</p>
+    <p class="login-note">Đây chỉ là "đăng nhập" nhẹ để lưu biệt danh trên máy cậu, không phải mật khẩu bảo mật nha.</p>
   </div>
 </div>
 
@@ -442,7 +456,7 @@
           <div class="card-emoji">📌</div>
           <div>
             <div class="card-title">Lưu ý nhỏ</div>
-            <div class="card-desc">Kho bot dùng chung cho mọi người đăng nhập, nên hãy đăng link đàng hoàng nha!</div>
+            <div class="card-desc">File JSON/PNG cho bot được tớ quản lý trong một folder Google Drive riêng.</div>
           </div>
         </div>
       </div>
@@ -458,24 +472,23 @@
     <!-- BOTS -->
     <section class="panel" id="panel-bots">
       <h2 class="section-title">Kho lưu trữ bot 🗂️</h2>
-      <p class="section-sub">Đăng link file JSON hoặc PNG cho bot ở đây, mọi người đăng nhập đều xem được.</p>
+      <p class="section-sub">Toàn bộ file JSON/PNG cho bot được lưu trong folder Google Drive của tớ.</p>
 
-      <div class="form-card">
-        <label>Tên bot / file</label>
-        <input type="text" id="botName" placeholder="VD: Config bot chào mừng">
-        <label>Loại file</label>
-        <select id="botType">
-          <option value="json">JSON</option>
-          <option value="png">PNG</option>
-        </select>
-        <label>Link file</label>
-        <input type="text" id="botLink" placeholder="https://...">
-        <label>Mô tả ngắn (không bắt buộc)</label>
-        <input type="text" id="botDesc" placeholder="Ghi chú nhỏ về file này...">
-        <button class="submit-btn" onclick="addBotFile()">Thêm vào kho ✨</button>
+      <div class="sticker-card">
+        <div class="washi"></div>
+        <div class="card-row">
+          <div class="card-emoji">📁</div>
+          <div style="flex:1">
+            <div class="card-title">Kho bot trên Google Drive</div>
+            <div class="card-desc">Bấm để mở folder trong tab mới — xem, tải file JSON/PNG trực tiếp.</div>
+            <a class="card-link" href="https://drive.google.com/drive/folders/1yrYioUK1B6zGjHN9xyMJ9J54fh3q-MHy" target="_blank" rel="noopener">Mở folder Drive ↗</a>
+          </div>
+        </div>
       </div>
 
-      <div id="botList"></div>
+      <div class="drive-embed-wrap">
+        <iframe class="drive-embed" src="https://drive.google.com/embeddedfolderview?id=1yrYioUK1B6zGjHN9xyMJ9J54fh3q-MHy#list" allow="autoplay"></iframe>
+      </div>
     </section>
   </main>
 </div>
@@ -498,7 +511,7 @@
     setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  async function handleLogin() {
+  function handleLogin() {
     const input = document.getElementById('nicknameInput');
     const name = input.value.trim();
     if (!name) {
@@ -507,15 +520,15 @@
     }
     currentUser = name;
     try {
-      await window.storage.set('session:nickname', name, false);
+      localStorage.setItem('session:nickname', name);
     } catch (e) { console.error(e); }
     enterApp();
   }
 
-  async function handleLogout() {
+  function handleLogout() {
     currentUser = null;
     try {
-      await window.storage.delete('session:nickname', false);
+      localStorage.removeItem('session:nickname');
     } catch (e) {}
     document.getElementById('app').style.display = 'none';
     document.getElementById('loginScreen').style.display = 'flex';
@@ -527,7 +540,6 @@
     document.getElementById('app').style.display = 'block';
     document.getElementById('userNameDisplay').textContent = currentUser;
     renderConnect();
-    loadBotFiles();
   }
 
   function switchTab(tab) {
@@ -549,83 +561,6 @@
     `).join('');
   }
 
-  async function loadBotFiles() {
-    const listEl = document.getElementById('botList');
-    listEl.innerHTML = `<div class="empty-state">Đang tải kho bot...</div>`;
-    try {
-      const idxResult = await window.storage.get('bot-files-index', true);
-      const ids = idxResult ? JSON.parse(idxResult.value) : [];
-      if (!ids.length) {
-        listEl.innerHTML = `<div class="empty-state"><div class="big">🗃️</div>Kho bot đang trống. Thêm file đầu tiên nào!</div>`;
-        return;
-      }
-      const items = [];
-      for (const id of ids.slice().reverse()) {
-        try {
-          const r = await window.storage.get('bot-file:' + id, true);
-          if (r) items.push(JSON.parse(r.value));
-        } catch (e) {}
-      }
-      renderBotList(items);
-    } catch (e) {
-      listEl.innerHTML = `<div class="empty-state">Không tải được kho bot. Thử lại sau nhé.</div>`;
-    }
-  }
-
-  function renderBotList(items) {
-    const listEl = document.getElementById('botList');
-    if (!items.length) {
-      listEl.innerHTML = `<div class="empty-state"><div class="big">🗃️</div>Kho bot đang trống. Thêm file đầu tiên nào!</div>`;
-      return;
-    }
-    listEl.innerHTML = items.map(it => `
-      <div class="sticker-card">
-        <div class="washi"></div>
-        <div class="card-row">
-          <div class="card-emoji">${it.type === 'json' ? '🧩' : '🖼️'}</div>
-          <div style="flex:1">
-            <div class="card-title">${escapeHtml(it.name)}</div>
-            ${it.desc ? `<div class="card-desc">${escapeHtml(it.desc)}</div>` : ''}
-            <a class="card-link" href="${escapeAttr(it.link)}" target="_blank" rel="noopener">${escapeHtml(it.link)}</a>
-            <div><span class="tag ${it.type}">${it.type.toUpperCase()}</span></div>
-            <div class="by-line">Đăng bởi ${escapeHtml(it.by)}</div>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  async function addBotFile() {
-    const name = document.getElementById('botName').value.trim();
-    const type = document.getElementById('botType').value;
-    const link = document.getElementById('botLink').value.trim();
-    const desc = document.getElementById('botDesc').value.trim();
-
-    if (!name || !link) {
-      showToast('Cần điền tên và link nha!');
-      return;
-    }
-
-    const id = 'b' + Date.now();
-    const entry = { id, name, type, link, desc, by: currentUser, ts: Date.now() };
-
-    try {
-      await window.storage.set('bot-file:' + id, JSON.stringify(entry), true);
-      const idxResult = await window.storage.get('bot-files-index', true).catch(() => null);
-      const ids = idxResult ? JSON.parse(idxResult.value) : [];
-      ids.push(id);
-      await window.storage.set('bot-files-index', JSON.stringify(ids), true);
-
-      document.getElementById('botName').value = '';
-      document.getElementById('botLink').value = '';
-      document.getElementById('botDesc').value = '';
-      showToast('Đã thêm vào kho ✨');
-      loadBotFiles();
-    } catch (e) {
-      showToast('Có lỗi khi lưu, thử lại nhé!');
-    }
-  }
-
   function escapeHtml(str) {
     const d = document.createElement('div');
     d.textContent = str;
@@ -636,11 +571,11 @@
   }
 
   // Try restoring session
-  (async function init() {
+  (function init() {
     try {
-      const r = await window.storage.get('session:nickname', false);
-      if (r && r.value) {
-        currentUser = r.value;
+      const saved = localStorage.getItem('session:nickname');
+      if (saved) {
+        currentUser = saved;
         enterApp();
       }
     } catch (e) {
