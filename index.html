@@ -1,1344 +1,188 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hyacinth's Hub 🎀</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elwyn's Corner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FFF5F8;
-    --primary: #FFB6D9;
-    --primary-deep: #FF8FC7;
-    --ink: #4A2E3D;
-    --ink-soft: #8A6B7A;
-    --lavender: #E8D5F2;
-    --mint: #D5F2E8;
-    --white: #FFFFFF;
-    --shadow: rgba(255, 143, 199, 0.25);
-    --border-soft: #FFE3EF;
-    --border-input: #F3D5E4;
-    --input-bg: #FFFBFD;
-    --avatar-ring: #FFB6D9;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #201623;
-    --primary: #FF8FC7;
-    --primary-deep: #FFB6D9;
-    --ink: #F5E6EF;
-    --ink-soft: #C6A6BC;
-    --lavender: #3A2A45;
-    --mint: #1F3A32;
-    --white: #2B1E29;
-    --shadow: rgba(0, 0, 0, 0.45);
-    --border-soft: #4A3542;
-    --border-input: #4A3542;
-    --input-bg: #33232F;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--bg);
-    background-image:
-      radial-gradient(circle at 10% 10%, rgba(255,182,217,0.2) 0%, transparent 30%),
-      radial-gradient(circle at 90% 80%, rgba(232,213,242,0.25) 0%, transparent 35%);
-    font-family: 'Quicksand', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-
-  h1, h2, h3, .display {
-    font-family: 'Fredoka', sans-serif;
-  }
-
-  .mono { font-family: 'Space Mono', monospace; }
-
-  /* ---------- LOGIN SCREEN ---------- */
-  #loginScreen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-
-  .login-card {
-    background: var(--white);
-    border-radius: 28px;
-    padding: 40px 28px;
-    max-width: 380px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 50px var(--shadow);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .login-card::before {
-    content: "";
-    position: absolute;
-    top: -40px;
-    right: -40px;
-    width: 120px;
-    height: 120px;
-    background: var(--primary);
-    border-radius: 50%;
-    opacity: 0.35;
-  }
-
-  .login-card::after {
-    content: "";
-    position: absolute;
-    bottom: -50px;
-    left: -30px;
-    width: 140px;
-    height: 140px;
-    background: var(--lavender);
-    border-radius: 50%;
-    opacity: 0.5;
-  }
-
-  .login-emoji {
-    font-size: 44px;
-    margin-bottom: 8px;
-  }
-
-  .login-card h1 {
-    font-size: 26px;
-    color: var(--ink);
-    margin-bottom: 4px;
-    position: relative;
-  }
-
-  .login-card p.sub {
-    font-size: 14px;
-    color: var(--ink-soft);
-    margin-bottom: 24px;
-    position: relative;
-  }
-
-  .login-card input {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 16px;
-    border: 2px solid var(--primary);
-    background: var(--input-bg);
-    font-family: 'Quicksand', sans-serif;
-    font-size: 15px;
-    color: var(--ink);
-    outline: none;
-    margin-bottom: 14px;
-    position: relative;
-    transition: border-color 0.2s;
-  }
-  .login-card input:focus { border-color: var(--primary-deep); }
-
-  .login-card button {
-    width: 100%;
-    padding: 14px;
-    border-radius: 16px;
-    border: none;
-    background: var(--primary-deep);
-    color: white;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    position: relative;
-    transition: transform 0.15s, background 0.2s;
-  }
-  .login-card button:hover { background: #FF7AB8; transform: translateY(-1px); }
-  .login-card button:active { transform: translateY(0px); }
-
-  .login-note {
-    font-size: 11.5px;
-    color: var(--ink-soft);
-    margin-top: 14px;
-    line-height: 1.5;
-    position: relative;
-  }
-
-  /* ---------- APP SHELL ---------- */
-  #app { display: none; }
-
-  header.topbar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(255,245,248,0.9);
-    backdrop-filter: blur(8px);
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 2px dashed var(--primary);
-    transition: background 0.3s, border-color 0.3s;
-  }
-  html[data-theme="dark"] header.topbar { background: rgba(32,22,35,0.9); }
-
-  .topbar-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .topbar-brand .greeting-sub { font-size: 12px; color: var(--ink-soft); font-family: 'Quicksand', sans-serif; font-weight: 500; }
-
-  /* ---------- ACCOUNT AVATAR + DRAWER ---------- */
-  .avatar-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 3px solid var(--avatar-ring, var(--primary));
-    background: var(--white) var(--avatar-img, none) center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--primary-deep);
-    cursor: pointer;
-    flex: none;
-    padding: 0;
-    transition: transform 0.15s, border-color 0.3s;
-  }
-  .avatar-btn:hover { transform: scale(1.06); }
-
-  .drawer-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(74,46,61,0.35);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
-    z-index: 20;
-  }
-  .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-
-  .drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(300px, 84vw);
-    background: var(--bg);
-    box-shadow: -12px 0 30px rgba(74,46,61,0.18);
-    z-index: 21;
-    transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(.25,.9,.35,1);
-    overflow-y: auto;
-    padding: 22px 18px 30px;
-  }
-  .drawer.open { transform: translateX(0); }
-
-  .drawer-close {
-    background: none;
-    border: none;
-    color: var(--ink-soft);
-    font-size: 20px;
-    cursor: pointer;
-    float: right;
-  }
-
-  .drawer-profile {
-    text-align: center;
-    padding: 10px 0 18px;
-    clear: both;
-  }
-  .drawer-avatar-wrap {
-    position: relative;
-    width: 76px;
-    height: 76px;
-    margin: 0 auto 10px;
-  }
-  .drawer-avatar {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    border: 4px solid var(--avatar-ring, var(--primary));
-    background: var(--white) var(--avatar-img, none) center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 26px;
-    color: var(--primary-deep);
-  }
-  .drawer-avatar-edit {
-    position: absolute;
-    bottom: -2px;
-    right: -2px;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--primary-deep);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    cursor: pointer;
-    border: 2px solid var(--bg);
-  }
-  .drawer-name { font-family: 'Fredoka', sans-serif; font-size: 16px; }
-
-  .drawer-menu { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
-  .drawer-menu-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    text-align: left;
-    background: var(--white);
-    border: none;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-family: 'Quicksand', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    transition: transform 0.15s;
-  }
-  .drawer-menu-btn:hover { transform: translateX(2px); }
-  .drawer-menu-btn .ico { font-size: 17px; }
-
-  .drawer-section {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1.5px dashed var(--border-soft);
-  }
-  .drawer-section-title {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-bottom: 10px;
-  }
-
-  .ring-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
-  .ring-swatch {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    cursor: pointer;
-    padding: 0;
-    position: relative;
-  }
-  .ring-swatch.selected { border-color: var(--ink); }
-  .ring-swatch.selected::after {
-    content: "✓";
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    color: rgba(0,0,0,0.55);
-  }
-
-  .theme-toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--white);
-    border-radius: 14px;
-    padding: 12px 14px;
-  }
-  .theme-toggle-row .lbl { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-
-  .switch {
-    width: 42px;
-    height: 24px;
-    border-radius: 999px;
-    background: var(--border-input);
-    border: none;
-    position: relative;
-    cursor: pointer;
-    flex: none;
-    transition: background 0.25s;
-  }
-  .switch .knob {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--white);
-    transition: transform 0.25s;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  }
-  .switch.on { background: var(--primary-deep); }
-  .switch.on .knob { transform: translateX(18px); }
-
-  .drawer-logout {
-    width: 100%;
-    margin-top: 18px;
-    background: none;
-    border: 1.5px solid var(--border-soft);
-    color: var(--ink-soft);
-    border-radius: 14px;
-    padding: 11px;
-    font-family: 'Quicksand', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  nav.tabs {
-    display: flex;
-    gap: 8px;
-    padding: 14px 16px 4px;
-    overflow-x: auto;
-  }
-
-  .tab-btn {
-    flex: none;
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 2px solid var(--primary);
-    background: var(--white);
-    color: var(--ink);
-    font-family: 'Fredoka', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s;
-  }
-  .tab-btn.active {
-    background: var(--primary-deep);
-    border-color: var(--primary-deep);
-    color: white;
-  }
-
-  main {
-    padding: 20px 16px 60px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .panel { display: none; }
-  .panel.active { display: block; animation: fadeIn 0.3s ease; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .section-title {
-    font-size: 20px;
-    margin-bottom: 4px;
-  }
-  .section-sub {
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-bottom: 18px;
-  }
-
-  /* ---------- INFO CARD ---------- */
-  .sticker-card {
-    background: var(--white);
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 16px;
-    position: relative;
-    box-shadow: 0 8px 20px rgba(255,143,199,0.15);
-  }
-
-  .card-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .card-emoji {
-    font-size: 26px;
-    flex: none;
-  }
-  .card-title { font-size: 15.5px; font-weight: 600; }
-  .card-desc { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
-  .card-link {
-    display: inline-block;
-    margin-top: 8px;
-    font-size: 12.5px;
-    color: var(--primary-deep);
-    word-break: break-all;
-    text-decoration: none;
-    border-bottom: 1px dashed var(--primary-deep);
-  }
-
-  .tag {
-    display: inline-block;
-    font-family: 'Space Mono', monospace;
-    font-size: 10.5px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--mint);
-    color: #2E7A63;
-    margin-top: 8px;
-  }
-  .tag.json { background: var(--lavender); color: #6B3F8E; }
-  .tag.png { background: var(--border-soft); color: #C93E7B; }
-
-  .by-line {
-    font-size: 11px;
-    color: var(--ink-soft);
-    margin-top: 6px;
-  }
-
-  /* ---------- FORM ---------- */
-  .form-card {
-    background: var(--white);
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 20px;
-    border: 2px dashed var(--primary);
-  }
-  .form-card label {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    margin-bottom: 4px;
-    margin-top: 12px;
-  }
-  .form-card label:first-child { margin-top: 0; }
-  .form-card input, .form-card select, .form-card textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--border-input);
-    font-family: 'Quicksand', sans-serif;
-    font-size: 14px;
-    outline: none;
-    background: var(--input-bg);
-  }
-  .form-card input:focus, .form-card select:focus { border-color: var(--primary-deep); }
-
-  .submit-btn {
-    margin-top: 16px;
-    width: 100%;
-    padding: 12px;
-    border-radius: 14px;
-    border: none;
-    background: var(--primary-deep);
-    color: white;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 14.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .empty-state {
-    text-align: center;
-    padding: 30px 20px;
-    color: var(--ink-soft);
-    font-size: 13.5px;
-  }
-  .empty-state .big { font-size: 32px; margin-bottom: 8px; }
-
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 13px;
-    opacity: 0;
-    transition: all 0.3s;
-    pointer-events: none;
-    z-index: 100;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  .connect-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .connect-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--white);
-    border-radius: 16px;
-    padding: 14px 16px;
-    box-shadow: 0 6px 16px rgba(255,143,199,0.12);
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .connect-icon {
-    font-size: 20px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
-  .connect-label { font-size: 14.5px; font-weight: 600; }
-  .connect-handle { font-size: 12px; color: var(--ink-soft); }
-
-  .drive-embed-wrap {
-    background: var(--white);
-    border-radius: 18px;
-    padding: 8px;
-    box-shadow: 0 8px 20px rgba(255,143,199,0.15);
-    overflow: hidden;
-  }
-  .drive-embed {
-    width: 100%;
-    height: 420px;
-    border: none;
-    border-radius: 12px;
-  }
-
-  .drive-mini-link {
-    display: inline-block;
-    font-size: 12.5px;
-    color: var(--primary-deep);
-    text-decoration: none;
-    border-bottom: 1px dashed var(--primary-deep);
-    margin-bottom: 18px;
-  }
-
-  /* ---------- BOT GALLERY (list) ---------- */
-  .bot-list-card {
-    position: relative;
-    background-image: linear-gradient(var(--white), var(--white)), linear-gradient(135deg, var(--primary) 0%, var(--lavender) 55%, var(--mint) 100%);
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-    border: 3px solid transparent;
-    border-radius: 24px;
-    margin-bottom: 18px;
-    overflow: hidden;
-    box-shadow: 0 12px 28px rgba(255,143,199,0.22);
-    cursor: pointer;
-    transition: box-shadow 0.25s, transform 0.15s;
-  }
-  .bot-list-card:hover {
-    box-shadow: 0 16px 34px rgba(255,143,199,0.3);
-    transform: translateY(-2px);
-  }
-
-  .bot-cover {
-    position: relative;
-    height: 190px;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .bot-cover::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(74,46,61,0.65) 0%, rgba(74,46,61,0.05) 55%, transparent 100%);
-  }
-  .bot-cover-placeholder {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 6px;
-    color: var(--ink-soft);
-  }
-  .bot-cover-placeholder .icon { font-size: 34px; }
-  .bot-cover-placeholder .hint {
-    font-family: 'Space Mono', monospace;
-    font-size: 10.5px;
-    background: rgba(255,255,255,0.7);
-    padding: 3px 10px;
-    border-radius: 8px;
-  }
-
-  .bot-tags {
-    position: relative;
-    z-index: 1;
-    padding: 12px 12px 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .bot-tag {
-    font-size: 10px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.9);
-    color: var(--ink);
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-  }
-
-  .bot-name-block {
-    position: relative;
-    z-index: 1;
-    padding: 0 14px 14px;
-  }
-  .bot-name {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 20px;
-    color: white;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-  }
-
-  .bot-overview-block {
-    padding: 14px 16px 16px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .bot-overview {
-    flex: 1;
-    font-size: 13px;
-    color: var(--ink-soft);
-    line-height: 1.55;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .bot-chevron {
-    flex: none;
-    color: var(--primary-deep);
-    font-size: 18px;
-    margin-top: 2px;
-  }
-
-  /* ---------- BOT DETAIL VIEW ---------- */
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--white);
-    border: 2px solid var(--primary);
-    color: var(--ink);
-    font-family: 'Fredoka', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-    margin-bottom: 16px;
-  }
-  .back-btn:hover { background: var(--bg); }
-
-  .bot-detail-view-inner {
-    animation: panoramaSlide 0.45s cubic-bezier(.22,.9,.32,1);
-  }
-  @keyframes panoramaSlide {
-    from { opacity: 0; transform: translateX(36px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  .bot-detail-cover {
-    position: relative;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    height: 300px;
-    background-size: cover;
-    background-position: center;
-    background-color: var(--lavender);
-    margin-bottom: 18px;
-  }
-  .bot-detail-cover::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(74,46,61,0.3) 0%, transparent 45%);
-  }
-
-  .bot-detail-name {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 25px;
-    text-align: center;
-    margin-bottom: 12px;
-  }
-
-  .bot-detail-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 7px;
-    margin-bottom: 18px;
-  }
-  .bot-detail-tags .bot-tag {
-    background: var(--border-soft);
-    color: var(--primary-deep);
-  }
-
-  .bot-detail-overview-card,
-  .accordion-item {
-    background: var(--white);
-    border-radius: 18px;
-    padding: 4px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 8px 20px rgba(255,143,199,0.15);
-    border: 2px solid var(--border-soft);
-  }
-  .bot-detail-overview-card { padding: 16px 18px; }
-
-  .bot-detail-overview {
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    line-height: 1.6;
-    white-space: pre-line;
-  }
-
-  .accordion-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 2px;
-    cursor: pointer;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 14.5px;
-    color: var(--ink);
-  }
-  .accordion-head .chev {
-    color: var(--primary-deep);
-    transition: transform 0.25s;
-    font-size: 13px;
-  }
-  .accordion-item.open .accordion-head .chev { transform: rotate(180deg); }
-
-  .accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-  }
-  .accordion-item.open .accordion-content { max-height: 800px; }
-
-  .accordion-content-inner {
-    padding: 0 2px 16px;
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    line-height: 1.6;
-    white-space: pre-line;
-  }
-
-  .bot-link-box {
-    margin-top: 14px;
-    background: linear-gradient(135deg, #FFF5F8, #FCEBF3);
-    border: 1.5px dashed var(--primary);
-    border-radius: 14px;
-    padding: 12px 14px;
-  }
-  .bot-link-box-title {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    margin-bottom: 8px;
-  }
-  .bot-link-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 0;
-    text-decoration: none;
-  }
-  .bot-link-row .ico {
-    font-size: 15px;
-    flex: none;
-  }
-  .bot-link-row .lbl {
-    font-size: 13px;
-    color: var(--primary-deep);
-    font-weight: 600;
-    border-bottom: 1px dashed var(--primary-deep);
-  }
-
-  ::-webkit-scrollbar { height: 6px; width: 6px; }
-  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+:root{color-scheme:light;--bg:#f6f1ef;--win:#fffdfc;--bar:#f3ebe9;--tab:#eadfdc;--line:#e6d9d6;--ink:#352b2d;--mute:#6f6165;--rose:#e8a3b5;--rose-d:#a8506a;--sage:#cfe0d2;--lav:#ddd6ee;--sky:#d6e6ee;--shadow:0 18px 50px -20px rgba(120,70,80,.35);--f-head:"Fraunces",Georgia,"Times New Roman",serif;--f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);display:flex;justify-content:center;padding:clamp(8px,3vw,36px);overflow-x:hidden}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose-d);outline-offset:2px;border-radius:8px}
+.win{position:relative;z-index:1;width:100%;max-width:1040px;background:var(--win);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:min(760px,calc(100vh - 2*clamp(8px,3vw,36px)));overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--bar)}
+.dots{display:flex;gap:6px;margin-right:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#e7a0a0}.dots i:nth-child(2){background:#ecd29a}.dots i:nth-child(3){background:#a9cfae}
+.nb{width:34px;height:34px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;transition:background .15s,transform .12s,opacity .15s}
+.nb:hover:not(:disabled){background:var(--tab)}.nb:active:not(:disabled){transform:scale(.92)}.nb:disabled{opacity:.35;cursor:default}
+.nb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.addr{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--win);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.addr svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.addr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.addr b{color:var(--ink);font-weight:500}
+.tabs{display:flex;align-items:flex-end;gap:4px;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line);position:relative}
+.tlist{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:4px;min-width:0}.tlist::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid transparent;border-bottom:0;background:transparent;padding:9px 16px;border-radius:12px 12px 0 0;font-size:14px;color:var(--mute);white-space:nowrap;transition:background .15s,color .15s}
+.tab:hover{background:var(--tab);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--win);color:var(--ink);font-weight:600;border-color:var(--line);margin-bottom:-1px;padding-bottom:10px}
+.plus{flex:none;width:34px;height:34px;margin:0 0 4px 4px;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;transition:background .15s,transform .12s}
+.plus:hover{background:var(--tab)}.plus:active{transform:scale(.92)}
+.pop{position:absolute;top:100%;right:12px;z-index:5;min-width:180px;background:var(--win);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .16s,transform .16s}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 12px;border-radius:9px;font-size:14px}.pop button:hover{background:var(--bar)}
+.view{flex:1;padding:clamp(20px,5vw,56px);transition:opacity .2s ease,transform .2s ease}
+.view.out{opacity:0;transition-duration:.12s}.view.pre{opacity:0;transform:translateY(8px);transition:none}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.02em;max-width:14em}h2{font-size:22px;margin-bottom:6px}h3{font-size:18px}
+.sub{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:34em;margin:14px 0 18px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:var(--sage);padding:5px 14px;border-radius:999px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#4f9a62}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:32px}
+.card{background:var(--bar);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(120,70,80,.5)}
+.card p{margin:6px 0 0;color:var(--mute);font-size:15px}.card small{color:var(--mute);font-size:13px}
+.c1{background:color-mix(in srgb,var(--rose) 22%,var(--win))}.c2{background:var(--lav)}.c3{background:var(--sage)}.c4{background:var(--sky)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{font-size:13px;background:var(--win);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.folder{text-align:left;font:inherit;width:100%}.folder .ic{font-size:28px;display:block;margin-bottom:8px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--win);color:var(--ink);max-width:min(480px,calc(100vw - 32px));width:100%;padding:24px;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(40,25,30,.35)}dialog[open]{animation:dlg .2s ease}@keyframes dlg{from{opacity:0;transform:translateY(8px)}}
+dialog ul{padding:0;margin:14px 0;list-style:none;display:grid;gap:10px}dialog li{background:var(--bar);border-radius:12px;padding:12px 14px}dialog li b{display:block}dialog li span{color:var(--mute);font-size:15px}
+.btn{border:0;border-radius:999px;background:var(--rose-d);color:#fff;padding:10px 22px;font-weight:600;transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}a.btn{text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--tab);color:var(--ink)}
+.doc{border:1px solid var(--line);border-radius:12px;background:var(--bar);overflow:hidden;max-width:700px}
+.doc header{padding:8px 16px;border-bottom:1px solid var(--line);font:500 13px ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
+.doc .body{padding:22px 24px 26px}.doc h1{font-size:30px;margin-bottom:18px}
+.rule{display:flex;gap:16px;padding:12px 0;border-top:1px dashed var(--line)}.rule:first-of-type{border-top:0}
+.rule i{font:normal 600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--rose-d);padding-top:3px}.rule p{margin:0;font-size:18px}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.note{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.note:nth-child(even){transform:translateY(14px)}.note .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 18px var(--f-head);color:var(--ink)}
+.note q{font:italic 400 18px/1.5 var(--f-head);quotes:none}.note b{font-weight:600}.note small{color:var(--mute)}
+form{display:grid;gap:14px;max-width:560px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bar)}
+.mh{padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.fld{display:grid;gap:4px;padding:0 16px}.fld label{font-size:14px;font-weight:500}
+.fld input,.fld textarea{font:inherit;color:inherit;background:var(--win);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:2px solid var(--rose-d);outline-offset:0}
+.fld[data-bad] input,.fld[data-bad] textarea{border-color:#c4566e}.err{color:#b23a56;font-size:13px;min-height:0}
+.fa{padding:0 16px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.thanks{font-family:var(--f-head);font-size:22px}
+.lead{max-width:36em;color:var(--mute);margin:8px 0 22px}
+.sec{font-size:15px;font-family:var(--f-body);font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.link{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}.link span:nth-child(2){flex:1;min-width:0}.link b{display:block}
+.av2{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--lav);font:600 18px var(--f-head)}
+.link:nth-child(even) .av2{background:var(--sage)}.arr{color:var(--rose-d);font-size:18px}
+@media (max-width:640px){.dots{display:none}.tab{padding:9px 12px}.notes{grid-template-columns:1fr}.note:nth-child(even){transform:none}.grid{grid-template-columns:1fr}.bar{padding:10px}.addr{padding:6px 12px;font-size:13px}.win{border-radius:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<div id="loginScreen">
-  <div class="login-card">
-    <div class="login-emoji">🎀</div>
-    <h1>Hyacinth's Hub</h1>
-    <p class="sub">Nhập biệt danh để vào chơi nè~</p>
-    <input type="text" id="nicknameInput" placeholder="Biệt danh của cậu..." maxlength="24">
-    <button onclick="handleLogin()">Vào hub ✨</button>
-    <p class="login-note">Đây chỉ là "đăng nhập" nhẹ để lưu biệt danh trên máy cậu, không phải mật khẩu bảo mật nha.</p>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="win" role="application" aria-label="Elwyn's Corner">
+  <div class="bar">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button class="nb" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nb" id="fwd" aria-label="Forward"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="nb" id="ref" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></button>
+    <div class="addr" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>elwyn-corner.local</b><span id="path">/</span></span></div>
   </div>
-</div>
-
-<div id="app">
-  <header class="topbar">
-    <div class="topbar-brand">
-      🎀 Hyacinth's Hub
-    </div>
-    <button class="avatar-btn" id="avatarBtn" onclick="openDrawer()"></button>
-  </header>
-
-  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
-  <div class="drawer" id="drawer">
-    <button class="drawer-close" onclick="closeDrawer()">✕</button>
-    <div class="drawer-profile">
-      <div class="drawer-avatar-wrap">
-        <div class="drawer-avatar" id="drawerAvatar"></div>
-        <label class="drawer-avatar-edit" for="avatarUpload" title="Đổi ảnh đại diện">📷</label>
-        <input type="file" id="avatarUpload" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
-      </div>
-      <div class="drawer-name" id="drawerName"></div>
-    </div>
-
-    <div class="drawer-menu">
-      <button class="drawer-menu-btn" onclick="goToTabFromDrawer('connect')"><span class="ico">💌</span> Nhắn tin cho host</button>
-      <button class="drawer-menu-btn" onclick="goToTabFromDrawer('bots')"><span class="ico">🎭</span> Các nhân vật</button>
-    </div>
-
-    <div class="drawer-section">
-      <div class="drawer-section-title">🎨 Màu viền ảnh đại diện</div>
-      <div class="ring-swatches" id="ringSwatches"></div>
-    </div>
-
-    <div class="drawer-section">
-      <div class="drawer-section-title">🖥️ Giao diện app</div>
-      <div class="theme-toggle-row">
-        <span class="lbl"><span id="themeIcon">☀️</span> <span id="themeLabel">Chế độ sáng</span></span>
-        <button class="switch" id="themeSwitch" onclick="toggleTheme()"><span class="knob"></span></button>
-      </div>
-    </div>
-
-    <button class="drawer-logout" onclick="handleLogout()">Đăng xuất</button>
+  <div class="tabs">
+    <div class="tlist" role="tablist" aria-label="Pages" id="tlist"></div>
+    <button class="plus" id="plus" aria-label="Open a page" aria-haspopup="menu" aria-expanded="false">+</button>
+    <div class="pop" id="pop" role="menu" aria-label="All pages"></div>
   </div>
-
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">🏠 Trang chủ</button>
-    <button class="tab-btn" data-tab="connect" onclick="switchTab('connect')">💌 Kết nối với tớ</button>
-    <button class="tab-btn" data-tab="bots" onclick="switchTab('bots')">🗂️ Kho bot</button>
-  </nav>
-
-  <main>
-    <!-- HOME -->
-    <section class="panel active" id="panel-home">
-      <h2 class="section-title">Xin chào~ 🎀</h2>
-      <p class="section-sub">Đây là góc nhỏ lưu link kết nối và các bot Discord tớ hay dùng. Chọn mục ở trên để khám phá nha!</p>
-      <div class="sticker-card">
-        <div class="card-row">
-          <div class="card-emoji">💗</div>
-          <div>
-            <div class="card-title">Về hub này</div>
-            <div class="card-desc">Nơi lưu file JSON/PNG cho bot, và các link để mọi người kết nối với tớ dễ hơn.</div>
-          </div>
-        </div>
-      </div>
-      <div class="sticker-card">
-        <div class="card-row">
-          <div class="card-emoji">📌</div>
-          <div>
-            <div class="card-title">Lưu ý nhỏ</div>
-            <div class="card-desc">File JSON/PNG cho bot được tớ quản lý trong một folder Google Drive riêng.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONNECT -->
-    <section class="panel" id="panel-connect">
-      <h2 class="section-title">Kết nối với tớ 💌</h2>
-      <p class="section-sub">Các kênh liên lạc chính của tớ.</p>
-      <div class="connect-links" id="connectList"></div>
-    </section>
-
-    <!-- BOTS -->
-    <section class="panel" id="panel-bots">
-      <!-- Danh sách bot -->
-      <div id="botListView">
-        <h2 class="section-title">Kho lưu trữ bot 🗂️</h2>
-        <p class="section-sub">Bấm vào từng bot để xem chi tiết đầy đủ.</p>
-        <a class="drive-mini-link" href="https://drive.google.com/drive/folders/1yrYioUK1B6zGjHN9xyMJ9J54fh3q-MHy" target="_blank" rel="noopener">📁 Xem folder file gốc trên Drive ↗</a>
-
-        <div id="botGallery"></div>
-      </div>
-
-      <!-- Chi tiết 1 bot -->
-      <div id="botDetailView" style="display:none;"></div>
-    </section>
-  </main>
+  <main class="view" id="view" role="tabpanel" tabindex="-1"></main>
 </div>
-
-<div class="toast" id="toast"></div>
+<dialog id="dlg" aria-labelledby="dt"><div id="dc"></div></dialog>
 
 <script>
-  let currentUser = null;
-
-  const connectData = [
-    { icon: "🎮", label: "Discord", handle: "Nhắn tớ trên Discord nhé" },
-    { icon: "📸", label: "Instagram", handle: "Ảnh linh tinh đời thường" },
-    { icon: "✉️", label: "Email", handle: "Cho việc trang trọng hơn" },
-  ];
-
-  // ---- BOT DATA ----
-  // Thêm bot mới: copy 1 khối {...} bên dưới, đổi nội dung, thêm dấu phẩy ngăn cách.
-  // cover: dán link ảnh vào đây (đang để "LINK ẢNH" làm chỗ trống tạm thời).
-  // tags: mảng các tag hiển thị trên đầu ảnh.
-  // overview: giới thiệu sơ qua, hiện cả ở card danh sách lẫn trang chi tiết.
-  // generalInfo: nội dung cho dropdown "Thông tin chung".
-  // worldInfo: nội dung cho dropdown "World Info".
-  // greeting: nội dung cho dropdown "Greeting".
-  // cardLink / jsonLink: link Drive tới file ảnh card (PNG) và file JSON. Để trống "" nếu chưa có.
-  const bots = [
-    {
-      name: "Adrian Vane",
-      cover: "LINK ẢNH",
-      tags: ["Tag A", "Tag B", "Tag C"],
-      overview: "Nội dung chính/ Tổng quan viết vô đây nha",
-      generalInfo: "Chưa có nội dung.",
-      worldInfo: "Chưa có nội dung.",
-      greeting: "Chưa có nội dung.",
-      cardLink: "",
-      jsonLink: ""
-    },
-  ];
-
-  function isRealImage(url) {
-    return url && url.trim() !== "" && url.trim() !== "LINK ẢNH";
-  }
-
-  function renderBotGallery() {
-    const gallery = document.getElementById('botGallery');
-    if (!bots.length) {
-      gallery.innerHTML = `<div class="empty-state"><div class="big">🗃️</div>Chưa có bot nào được thêm.</div>`;
-      return;
-    }
-    gallery.innerHTML = bots.map((bot, i) => `
-      <div class="bot-list-card" onclick="location.hash = 'bot-${i}'">
-        <div class="bot-cover" ${isRealImage(bot.cover) ? `style="background-image:url('${escapeAttr(bot.cover)}')"` : ''}>
-          ${!isRealImage(bot.cover) ? `
-            <div class="bot-cover-placeholder">
-              <div class="icon">🖼️</div>
-              <div class="hint">LINK ẢNH</div>
-            </div>
-          ` : ''}
-          <div class="bot-tags">
-            ${bot.tags.map(t => `<span class="bot-tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-          <div class="bot-name-block">
-            <div class="bot-name">${escapeHtml(bot.name)}</div>
-          </div>
-        </div>
-        <div class="bot-overview-block">
-          <div class="bot-overview">${escapeHtml(bot.overview)}</div>
-          <div class="bot-chevron">›</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function accordionItem(botIdx, secIdx, label, content) {
-    return `
-      <div class="accordion-item" id="acc-${botIdx}-${secIdx}">
-        <div class="accordion-head" onclick="toggleAccordion(${botIdx}, ${secIdx})">
-          <span>${label}</span>
-          <span class="chev">⌄</span>
-        </div>
-        <div class="accordion-content">
-          <div class="accordion-content-inner">${escapeHtml(content)}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  function toggleAccordion(botIdx, secIdx) {
-    document.getElementById('acc-' + botIdx + '-' + secIdx).classList.toggle('open');
-  }
-
-  function renderBotDetail(i) {
-    const bot = bots[i];
-    const detail = document.getElementById('botDetailView');
-    if (!bot) {
-      detail.innerHTML = `<div class="empty-state"><div class="big">🗃️</div>Không tìm thấy bot này.</div>`;
-      return;
-    }
-    detail.innerHTML = `
-      <div class="bot-detail-view-inner">
-        <button class="back-btn" onclick="history.back()">‹ Quay lại kho</button>
-        <div class="bot-detail-cover" ${isRealImage(bot.cover) ? `style="background-image:url('${escapeAttr(bot.cover)}')"` : ''}>
-          ${!isRealImage(bot.cover) ? `
-            <div class="bot-cover-placeholder">
-              <div class="icon">🖼️</div>
-              <div class="hint">LINK ẢNH</div>
-            </div>
-          ` : ''}
-        </div>
-        <div class="bot-detail-name">${escapeHtml(bot.name)}</div>
-        <div class="bot-detail-tags">
-          ${bot.tags.map(t => `<span class="bot-tag">${escapeHtml(t)}</span>`).join('')}
-        </div>
-        <div class="bot-detail-overview-card">
-          <div class="bot-detail-overview">${escapeHtml(bot.overview)}</div>
-        </div>
-        ${accordionItem(i, 0, 'Thông tin chung', bot.generalInfo)}
-        ${accordionItem(i, 1, 'World Info', bot.worldInfo)}
-        ${accordionItem(i, 2, 'Greeting', bot.greeting)}
-        ${(bot.cardLink || bot.jsonLink) ? `
-          <div class="bot-link-box">
-            <div class="bot-link-box-title">📎 Link file bot</div>
-            ${bot.cardLink ? `<a class="bot-link-row" href="${escapeAttr(bot.cardLink)}" target="_blank" rel="noopener"><span class="ico">🖼️</span><span class="lbl">Card (ảnh)</span></a>` : ''}
-            ${bot.jsonLink ? `<a class="bot-link-row" href="${escapeAttr(bot.jsonLink)}" target="_blank" rel="noopener"><span class="ico">🧩</span><span class="lbl">JSON</span></a>` : ''}
-          </div>
-        ` : ''}
-      </div>
-    `;
-  }
-
-  // Điều hướng dựa theo hash URL (#bot-0, #bot-1, ...) để bấm vào card
-  // giống như chuyển sang một "trang" riêng, có thể back bằng nút back trình duyệt.
-  function handleRoute() {
-    const hash = location.hash; // ví dụ: "#bot-2"
-    const match = hash.match(/^#bot-(\d+)$/);
-    const listView = document.getElementById('botListView');
-    const detailView = document.getElementById('botDetailView');
-    if (match) {
-      const idx = parseInt(match[1], 10);
-      listView.style.display = 'none';
-      detailView.style.display = 'block';
-      renderBotDetail(idx);
-      window.scrollTo(0, 0);
-    } else {
-      listView.style.display = 'block';
-      detailView.style.display = 'none';
-    }
-  }
-  window.addEventListener('hashchange', handleRoute);
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2200);
-  }
-
-  function handleLogin() {
-    const input = document.getElementById('nicknameInput');
-    const name = input.value.trim();
-    if (!name) {
-      input.focus();
-      return;
-    }
-    currentUser = name;
-    try {
-      localStorage.setItem('session:nickname', name);
-    } catch (e) { console.error(e); }
-    enterApp();
-  }
-
-  function handleLogout() {
-    currentUser = null;
-    try {
-      localStorage.removeItem('session:nickname');
-    } catch (e) {}
-    closeDrawer();
-    document.getElementById('app').style.display = 'none';
-    document.getElementById('loginScreen').style.display = 'flex';
-    document.getElementById('nicknameInput').value = '';
-  }
-
-  function enterApp() {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    document.getElementById('drawerName').textContent = currentUser;
-    renderConnect();
-    renderBotGallery();
-    loadProfile();
-    renderRingSwatches();
-    handleRoute();
-  }
-
-  function switchTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('panel-' + tab).classList.add('active');
-  }
-
-  // ---- ACCOUNT DRAWER ----
-  function openDrawer() {
-    document.getElementById('drawer').classList.add('open');
-    document.getElementById('drawerOverlay').classList.add('open');
-  }
-  function closeDrawer() {
-    document.getElementById('drawer').classList.remove('open');
-    document.getElementById('drawerOverlay').classList.remove('open');
-  }
-  function goToTabFromDrawer(tab) {
-    closeDrawer();
-    switchTab(tab);
-    if (location.hash) history.pushState('', document.title, window.location.pathname + window.location.search);
-  }
-
-  // ---- PROFILE: avatar + avatar ring color (per nickname, saved locally) ----
-  const RING_COLORS = ["#FFC2E0", "#FFB3B3", "#FFD1A9", "#FFF3A3", "#B8F2D0", "#AFE0FF", "#D8C2F0"];
-
-  function profileKey() {
-    return 'profile:' + (currentUser || '');
-  }
-
-  function getProfile() {
-    try {
-      const raw = localStorage.getItem(profileKey());
-      return raw ? JSON.parse(raw) : {};
-    } catch (e) { return {}; }
-  }
-
-  function saveProfile(profile) {
-    try {
-      localStorage.setItem(profileKey(), JSON.stringify(profile));
-    } catch (e) { showToast('Không lưu được, ảnh có thể quá nặng 😥'); }
-  }
-
-  function applyAvatarVisuals(profile) {
-    const ring = profile.ring || RING_COLORS[0];
-    document.documentElement.style.setProperty('--avatar-ring', ring);
-    const initial = (currentUser || '?').trim().charAt(0).toUpperCase();
-    [document.getElementById('avatarBtn'), document.getElementById('drawerAvatar')].forEach(el => {
-      if (!el) return;
-      if (profile.avatar) {
-        el.style.setProperty('--avatar-img', `url('${profile.avatar}')`);
-        el.textContent = '';
-      } else {
-        el.style.removeProperty('--avatar-img');
-        el.textContent = initial;
-      }
-    });
-  }
-
-  function loadProfile() {
-    const profile = getProfile();
-    applyAvatarVisuals(profile);
-  }
-
-  function renderRingSwatches() {
-    const wrap = document.getElementById('ringSwatches');
-    const profile = getProfile();
-    const current = profile.ring || RING_COLORS[0];
-    wrap.innerHTML = RING_COLORS.map(c => `
-      <button class="ring-swatch ${c === current ? 'selected' : ''}" style="background:${c}" onclick="pickRingColor('${c}')" aria-label="Chọn màu ${c}"></button>
-    `).join('');
-  }
-
-  function pickRingColor(color) {
-    const profile = getProfile();
-    profile.ring = color;
-    saveProfile(profile);
-    applyAvatarVisuals(profile);
-    renderRingSwatches();
-  }
-
-  function handleAvatarUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        // resize to keep localStorage light
-        const size = 160;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        const scale = Math.max(size / img.width, size / img.height);
-        const w = img.width * scale, h = img.height * scale;
-        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-        const profile = getProfile();
-        profile.avatar = dataUrl;
-        saveProfile(profile);
-        applyAvatarVisuals(profile);
-        showToast('Đã đổi ảnh đại diện ✨');
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  // ---- THEME (sáng / tối) ----
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
-    const isDark = theme === 'dark';
-    document.getElementById('themeSwitch').classList.toggle('on', isDark);
-    document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
-    document.getElementById('themeLabel').textContent = isDark ? 'Chế độ tối' : 'Chế độ sáng';
-  }
-
-  function toggleTheme() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const next = isDark ? 'light' : 'dark';
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    applyTheme(next);
-  }
-
-  function initTheme() {
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (e) {}
-    if (!saved) {
-      saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    }
-    applyTheme(saved);
-  }
-
-  function renderConnect() {
-    const list = document.getElementById('connectList');
-    list.innerHTML = connectData.map(c => `
-      <div class="connect-item">
-        <div class="connect-icon">${c.icon}</div>
-        <div>
-          <div class="connect-label">${c.label}</div>
-          <div class="connect-handle">${c.handle}</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function escapeHtml(str) {
-    const d = document.createElement('div');
-    d.textContent = str;
-    return d.innerHTML;
-  }
-  function escapeAttr(str) {
-    return String(str).replace(/"/g, '&quot;');
-  }
-
-  // Try restoring session
-  (function init() {
-    initTheme();
-    try {
-      const saved = localStorage.getItem('session:nickname');
-      if (saved) {
-        currentUser = saved;
-        enterApp();
-      }
-    } catch (e) {
-      // no session
-    }
-  })();
-
-  document.getElementById('nicknameInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') handleLogin();
-  });
+const P={
+home:{i:'🏠',l:'Home',p:'/',r:()=>`
+<span class="status">Currently online</span>
+<h1 style="margin-top:20px">Welcome to Elwyn’s Corner.</h1>
+<p class="sub">A little space on the internet for things I like, make, and keep.</p>
+<div class="grid">
+<div class="card c1"><small>Currently working on</small><h3>A new character series</h3><p>Lore notes, moodboards and far too many drafts.</p></div>
+<div class="card c2"><small>Recent project</small><h3>Marcus Rousseau</h3><p>French guitarist. Edit this line anytime.</p></div>
+<div class="card c3"><small>Favorite things</small><h3>Rainy playlists</h3><p>Jasmine tea, soft synths, handwritten notes.</p></div>
+<div class="card c4"><small>Last updated</small><h3>03 Oct 2026</h3><p>Edit this card whenever the corner changes.</p></div>
+</div>`},
+about:{i:'👤',l:'About Me',p:'/about',r:()=>`
+<h2>About me</h2><p class="lead">A few small facts, kept in small boxes.</p>
+<div class="grid" style="margin-top:0">
+<div class="card c1"><h3>About</h3><p>Write two or three friendly sentences about yourself here.</p></div>
+<div class="card c2"><h3>Interests</h3><div class="tags"><span>Storytelling</span><span>Worldbuilding</span><span>Mythology</span></div></div>
+<div class="card c3"><h3>Hobbies</h3><div class="tags"><span>Writing</span><span>Designing</span><span>Tea</span></div></div>
+<div class="card c4"><h3>Currently learning</h3><p>A new language, one lesson a day.</p></div>
+<div class="card"><h3>Currently creating</h3><p>A character card with its own tiny website.</p></div>
+</div>`},
+works:{i:'📁',l:'Works',p:'/works',r:()=>`
+<h2>Works</h2><p class="lead">Bots and websites I’ve made.</p>
+<section><h3 class="sec">Bots</h3><div class="links">${F.map((f,n)=>`<button class="card link folder" data-f="${n}" aria-haspopup="dialog"><span class="av2" aria-hidden="true">${f.t[0]}</span><span><b>${f.t}</b><small>${f.d}</small></span><span class="arr" aria-hidden="true">›</span></button>`).join('')}</div></section>
+<section style="margin-top:28px"><h3 class="sec">Websites</h3><div class="links">${WEB.map(lk).join('')}</div></section>`},
+rules:{i:'📜',l:'Rules',p:'/rules',r:()=>`
+<div class="doc"><header>elwyn-corner / RULES.md</header><div class="body"><h1># RULES.md</h1>
+${['Be respectful.','Do not repost without permission.','Please respect credits.','No unnecessary drama.'].map((t,n)=>`<div class="rule"><i>0${n+1}</i><p>${t}</p></div>`).join('')}</div></div>`},
+find:{i:'🔎',l:'Find Me',p:'/find',r:()=>`
+<h2>Find me</h2><p class="lead">Where to find me elsewhere on the internet.</p>
+<section><h3 class="sec">Chat bot site</h3><div class="links">${L.bot.map(lk).join('')}</div></section>
+<section style="margin-top:28px"><h3 class="sec">Social media</h3><div class="links">${L.social.map(lk).join('')}</div></section>`},
+contact:{i:'💌',l:'Contact',p:'/contact',r:()=>`
+<h2>Contact</h2><p class="lead">Leave a note. It stays on this page, since there’s no mailbox behind it yet.</p>
+<form id="cf" novalidate><div class="mh">New message · To: Elwyn</div>
+<div class="fld" style="margin-top:14px"><label for="n">Name</label><input id="n" autocomplete="name"><span class="err" id="e-n"></span></div>
+<div class="fld"><label for="m">Email</label><input id="m" type="email" autocomplete="email"><span class="err" id="e-m"></span></div>
+<div class="fld"><label for="g">Message</label><textarea id="g" rows="5"></textarea><span class="err" id="e-g"></span></div>
+<div class="fa"><button class="btn" type="submit">Send message</button><span class="thanks" id="ok" role="status"></span></div></form>`}
+};
+const L={bot:[{n:'Chatbot site',h:'@your-username',u:'https://example.com/'}],social:[{n:'Instagram',h:'@your-handle',u:'https://example.com/'},{n:'TikTok',h:'@your-handle',u:'https://example.com/'},{n:'Discord',h:'your-handle',u:'https://example.com/'}]};
+const lk=l=>`<a class="card link" href="${l.u}" target="_blank" rel="noopener noreferrer"><span class="av2" aria-hidden="true">${l.n[0]}</span><span><b>${l.n}</b><small>${l.h}</small></span><span class="arr" aria-hidden="true">↗</span></a>`;
+const F=[{t:'Adrian Vane',d:'Original character.',card:'https://example.com/',json:'https://example.com/'},
+{t:'Marcus Rousseau',d:'French guitarist.',card:'https://example.com/',json:'https://example.com/'}];
+const WEB=[{n:'UCL Fiction Wiki',h:'Fiction wiki website',u:'https://example.com/'},{n:'Your website',h:'Short description',u:'https://example.com/'}];
+const ids=Object.keys(P),$=s=>document.querySelector(s),view=$('#view'),RM=matchMedia('(prefers-reduced-motion:reduce)');
+let hist=['home'],ix=0,cur='home';
+$('#tlist').innerHTML=ids.map(k=>`<button class="tab" role="tab" id="t-${k}" data-k="${k}" aria-controls="view">${P[k].i} ${P[k].l}</button>`).join('');
+$('#pop').innerHTML=ids.map(k=>`<button role="menuitem" data-k="${k}">${P[k].i} ${P[k].l}</button>`).join('');
+function paint(){view.innerHTML=P[cur].r();view.setAttribute('aria-labelledby','t-'+cur);bind();if(!RM.matches){view.classList.add('pre');void view.offsetWidth;requestAnimationFrame(()=>view.classList.remove('pre'))}}
+function show(){document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.k===cur;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on)t.scrollIntoView({block:'nearest',inline:'nearest'})});
+$('#path').textContent=P[cur].p;$('#back').disabled=ix===0;$('#fwd').disabled=ix===hist.length-1;document.title=(cur==='home'?'':P[cur].l+' · ')+'Elwyn’s Corner';
+if(RM.matches)return paint();view.classList.add('out');setTimeout(()=>{view.classList.remove('out');paint()},120)}
+function go(k){if(k===cur)return;hist=hist.slice(0,ix+1);hist.push(k);ix++;cur=k;show()}
+$('#tlist').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(!RM.matches)t.animate([{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});go(t.dataset.k)});
+$('#tlist').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const n=ids[(ids.indexOf(cur)+d+ids.length)%ids.length];go(n);setTimeout(()=>$('#t-'+n).focus(),0)});
+$('#back').onclick=()=>{if(ix>0){ix--;cur=hist[ix];show()}};$('#fwd').onclick=()=>{if(ix<hist.length-1){ix++;cur=hist[ix];show()}};
+$('#ref').onclick=()=>{if(!RM.matches)$('#ref svg').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:350,easing:'ease-in-out'});show()};
+const pop=$('#pop'),plus=$('#plus');
+function tog(o){pop.classList.toggle('open',o);plus.setAttribute('aria-expanded',o);if(o)pop.querySelector('button').focus()}
+plus.onclick=e=>{e.stopPropagation();tog(!pop.classList.contains('open'))};
+pop.addEventListener('click',e=>{const b=e.target.closest('button');if(b){tog(false);go(b.dataset.k)}});
+document.addEventListener('click',e=>{if(!pop.contains(e.target))tog(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('open')){tog(false);plus.focus()}});
+const dlg=$('#dlg');
+function bind(){
+ view.querySelectorAll('.folder').forEach(b=>b.onclick=()=>{const f=F[b.dataset.f];$('#dc').innerHTML=`<h2 id="dt">🎭 ${f.t}</h2><p style="margin:0;color:var(--mute)">${f.d}</p><div class="acts"><a class="btn" href="${f.card}" target="_blank" rel="noopener noreferrer">PNG Card</a><a class="btn" href="${f.json}" target="_blank" rel="noopener noreferrer">JSON file</a><button class="btn ghost" id="cl">Close</button></div>`;dlg.showModal();$('#cl').onclick=()=>dlg.close()});
+ const f=$('#cf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v={n:$('#n').value.trim(),m:$('#m').value.trim(),g:$('#g').value.trim()};
+  const er={n:v.n?'':'Please tell me your name.',m:/^\S+@\S+\.\S+$/.test(v.m)?'':'Enter an email like name@example.com.',g:v.g.length>=10?'':'Write at least 10 characters so I know what you mean.'};
+  let bad=null;for(const k in er){$('#e-'+k).textContent=er[k];$('#'+k).closest('.fld').toggleAttribute('data-bad',!!er[k]);$('#'+k).setAttribute('aria-invalid',!!er[k]);if(er[k]&&!bad)bad=k}
+  if(bad){$('#ok').textContent='';$('#'+bad).focus();return}
+  f.reset();$('#ok').textContent='Thanks for stopping by! ♡'}}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// petals
+const cv=$('#petals'),cx=cv.getContext('2d');let W,H,pt=[];
+function sz(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function mk(top){return{x:Math.random()*W,y:top?-20:Math.random()*H,r:5+Math.random()*4,v:.25+Math.random()*.3,s:Math.random()*6,a:Math.random()*6,w:.4+Math.random()*.5}}
+function tick(){cx.clearRect(0,0,W,H);for(const p of pt){p.y+=p.v;p.s+=.01;p.a+=.008;p.x+=Math.sin(p.s)*p.w;if(p.y>H+20||p.x<-30||p.x>W+30)Object.assign(p,mk(true));
+ cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle='rgba(232,150,175,.38)';cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,6.3);cx.fill();cx.restore()}
+ if(!document.hidden)requestAnimationFrame(tick)}
+function start(){sz();pt=Array.from({length:W<700?6:14},()=>mk(false));if(!RM.matches)tick()}
+addEventListener('resize',sz);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RM.matches)tick()});
+start();show();
 </script>
-
 </body>
 </html>
